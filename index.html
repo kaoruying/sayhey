@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>嘿嘿上傳</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: Arial, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: #f5f7fa;
+      color: #1f2937;
+    }
+
+    .upload-card {
+      width: 100%;
+      max-width: 460px;
+      padding: 34px 28px;
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+    }
+
+    .hint {
+      margin: 0 0 26px;
+      color: #6b7280;
+      line-height: 1.6;
+    }
+
+    .file-area {
+      display: block;
+      padding: 28px 18px;
+      border: 2px dashed #cbd5e1;
+      border-radius: 14px;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .file-area:hover {
+      border-color: #64748b;
+      background: #f1f5f9;
+    }
+
+    .file-area input {
+      display: none;
+    }
+
+    .file-title {
+      display: block;
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .file-name {
+      display: block;
+      color: #64748b;
+      font-size: 14px;
+      word-break: break-all;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px 18px;
+      border: 0;
+      border-radius: 12px;
+      background: #1f2937;
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    button:hover:not(:disabled) {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
+    }
+
+    .status {
+      min-height: 24px;
+      margin-top: 18px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .status.success {
+      color: #15803d;
+    }
+
+    .status.error {
+      color: #b91c1c;
+    }
+
+    .status.loading {
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+  <main class="upload-card">
+    <h1>嘿嘿上傳</h1>
+    <p class="hint">請選擇嘿嘿後，按下「確認上傳」。</p>
+
+    <label class="file-area" for="fileInput">
+      <span class="file-title">選擇嘿嘿</span>
+      <span class="file-name" id="fileName">尚未選擇嘿嘿</span>
+      <input type="file" id="fileInput">
+    </label>
+
+    <button id="uploadButton" type="button" disabled>確認上傳</button>
+    <div id="status" class="status" aria-live="polite"></div>
+  </main>
+
+  <script>
+    const fileInput = document.getElementById('fileInput');
+    const fileName = document.getElementById('fileName');
+    const uploadButton = document.getElementById('uploadButton');
+    const statusBox = document.getElementById('status');
+
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files[0];
+
+      if (!file) {
+        fileName.textContent = '尚未選擇嘿嘿';
+        uploadButton.disabled = true;
+        clearStatus();
+        return;
+      }
+
+      fileName.textContent = file.name;
+      uploadButton.disabled = false;
+      clearStatus();
+    });
+
+    uploadButton.addEventListener('click', () => {
+      const file = fileInput.files[0];
+
+      if (!file) {
+        showStatus('請先選擇嘿嘿。', 'error');
+        return;
+      }
+
+      uploadButton.disabled = true;
+      fileInput.disabled = true;
+      showStatus('嘿嘿上傳中，請勿關閉頁面……', 'loading');
+
+      const reader = new FileReader();
+
+      reader.onload = event => {
+        const result = String(event.target.result);
+        const base64 = result.includes(',') ? result.split(',')[1] : result;
+
+        google.script.run
+          .withSuccessHandler(handleUploadResult)
+          .withFailureHandler(error => {
+            resetControls();
+            showStatus(
+              error && error.message ? error.message : '上傳失敗，請稍後再試。',
+              'error'
+            );
+          })
+          .uploadFile({
+            fileName: file.name,
+            mimeType: file.type || 'application/octet-stream',
+            base64
+          });
+      };
+
+      reader.onerror = () => {
+        resetControls();
+        showStatus('嘿嘿讀取失敗，請重新選擇嘿嘿。', 'error');
+      };
+
+      reader.readAsDataURL(file);
+    });
+
+    function handleUploadResult(result) {
+      resetControls();
+
+      if (result && result.success) {
+        showStatus('嘿嘿上傳成功！', 'success');
+        fileInput.value = '';
+        fileName.textContent = '尚未選擇嘿嘿';
+        uploadButton.disabled = true;
+        return;
+      }
+
+      showStatus(
+        result && result.message ? result.message : '上傳失敗。',
+        'error'
+      );
+    }
+
+    function resetControls() {
+      fileInput.disabled = false;
+      uploadButton.disabled = !fileInput.files[0];
+    }
+
+    function showStatus(message, type) {
+      statusBox.textContent = message;
+      statusBox.className = `status ${type}`;
+    }
+
+    function clearStatus() {
+      statusBox.textContent = '';
+      statusBox.className = 'status';
+    }
+  </script>
+</body>
+</html>
