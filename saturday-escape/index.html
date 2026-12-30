@@ -324,13 +324,11 @@ try{preloadSceneAssets();preloadAudio()}catch{}
 #afterCat .film{background:linear-gradient(#061212bf,#10232370 42%,#081311 99%),var(--desk) center/cover;position:relative;padding-top:24px}
 #afterCat small{font:12px monospace;letter-spacing:3px;color:#ddc593}
 #afterCat time{display:block;font:normal clamp(38px,8dvh,64px) monospace;letter-spacing:3px;color:#e5f7ea;text-shadow:0 0 20px #97dbb983}
-#afterCat svg{display:block;margin:auto;width:90%;height:min(34dvh,300px);overflow:visible}
-#afterCat .kit{animation:kitBreath 3s ease-in-out infinite;transform-origin:center bottom}
+#afterCat .seat{position:relative;height:min(35dvh,310px);background:radial-gradient(ellipse 38% 6% at 50% 90%,#000b,transparent);isolation:isolate}
+#afterCat .kit{position:absolute;inset:1% 0 9%;background:var(--tabby) center bottom/contain no-repeat;filter:brightness(.88) saturate(.84) drop-shadow(3px 5px 5px #000a);animation:kitBreath 3s ease-in-out infinite;transform-origin:center bottom}
+#afterCat .handset{position:absolute;bottom:2%;left:54%;width:23%;height:14%;transform:perspective(120px) rotateX(52deg) rotateZ(-12deg);border-radius:8px;background:linear-gradient(135deg,#8aa9a9,#2b454b 80%);border:4px solid #111b1e;box-shadow:0 1px 0 #899998,0 4px 0 #141717,0 7px 8px #000b,0 0 26px #9cdada77;transition:filter 1s}
+#afterCat.sad .handset{filter:brightness(.3)}
 @keyframes kitBreath{50%{transform:translateY(3px) scaleY(.986)}}
-#afterCat .eyes{transform-origin:150px 116px;transition:transform .6s}
-#afterCat .tear{opacity:0}
-#afterCat.sad .eyes{transform:translateY(-7px)}
-#afterCat.sad .tear{opacity:.85;transition:opacity .8s}
 #afterCat .words{white-space:pre-line;font:17px/1.8 serif;letter-spacing:1px;padding:4px 8px 12px;min-height:72px}
 #afterCat button,#afterCat a{display:inline-block;margin:4px 6px 12px;text-decoration:none;font:14px/1.4 sans-serif}
 #afterCat .minor{background:none;border:none;color:#acc1b6;padding:10px}
@@ -342,29 +340,7 @@ try{preloadSceneAssets();preloadAudio()}catch{}
 <dialog id="afterCat" aria-label="番外篇 未讀的輪迴">
 <div class="film"><small id="catTag">番外篇　／　未讀的輪迴</small>
 <time id="catTime">18:00</time>
-<svg viewBox="0 0 300 248" role="img" aria-label="抱著手機等訊息的小虎斑">
-<defs><radialGradient id="furLight" cy=".8" r=".82"><stop stop-color="#f3cd9d"/><stop offset="1" stop-color="#906442"/></radialGradient><radialGradient id="phoneLight"><stop stop-color="#bbffee" stop-opacity=".56"/><stop offset="1" stop-color="#bcffee" stop-opacity="0"/></radialGradient></defs>
-<ellipse cx="150" cy="228" rx="134" ry="12" fill="#0007"/>
-<g class="kit">
-<path d="M190 215Q267 244 256 184Q248 160 268 156" fill="none" stroke="#986844" stroke-width="22" stroke-linecap="round"/>
-<ellipse cx="150" cy="182" rx="83" ry="52" fill="url(#furLight)"/>
-<path d="M72 80Q53 2 74 12L120 43Q150 35 180 43L226 12Q246 2 228 80C287 216 13 216 72 80" fill="url(#furLight)" stroke="#38281f" stroke-width="3"/>
-<g transform="">
-<path d="M78 65L73 27L106 49" fill="#714139"/><path d="M63 102L94 114L62 114M64 125L90 130L70 137M116 46L137 78L130 42" fill="#53392e"/>
-<path d="M96 133L33 123M96 141L39 149" stroke="#ead9ba" fill="none"/></g><g transform="translate(300 0) scale(-1 1)">
-<path d="M78 65L73 27L106 49" fill="#714139"/><path d="M63 102L94 114L62 114M64 125L90 130L70 137M116 46L137 78L130 42" fill="#53392e"/>
-<path d="M96 133L33 123M96 141L39 149" stroke="#ead9ba" fill="none"/></g>
-<path d="M141 41L150 76L159 41" fill="#53392e"/>
-<ellipse cx="150" cy="145" rx="41" ry="26" fill="#f4dbb4"/>
-<path d="M142 133Q150 128 158 133L150 140Z" fill="#6f4037"/>
-<path d="M141 148Q150 141 159 148" stroke="#513f31" stroke-width="2" fill="none"/>
-<g class="eyes"><circle cx="111" cy="113" r="19" fill="#231e19" stroke="#c6b58a" stroke-width="3"/><circle cx="105" cy="106" r="6" fill="ivory"/><circle cx="118" cy="121" r="3" fill="#aecdc8"/><circle cx="189" cy="113" r="19" fill="#231e19" stroke="#c6b58a" stroke-width="3"/><circle cx="183" cy="106" r="6" fill="ivory"/><circle cx="196" cy="121" r="3" fill="#aecdc8"/></g>
-<path class="tear" d="M203 121q-15 23 0 23q15 0 0-23" fill="#ace2ef"/>
-<ellipse cx="150" cy="175" rx="105" ry="88" fill="url(#phoneLight)"/>
-<rect x="113" y="160" width="74" height="78" rx="11" fill="#243638" stroke="#92b5aa" stroke-width="2"/>
-<circle cx="126" cy="173" r="6" fill="#081416"/><circle cx="150" cy="201" r="7" fill="#537069"/>
-<g fill="#eed1a8"><ellipse cx="105" cy="209" rx="25" ry="20"/><ellipse cx="195" cy="209" rx="25" ry="20"/></g>
-</g></svg></div>
+<div class="seat" role="img" aria-label="虎斑貓守在手機旁等訊息"><div class="kit"></div><div class="handset"></div></div></div>
 <div class="words" id="catWords" aria-live="polite">你離開以後，四樓還有一盞燈亮著。</div>
 <button class="btn" id="catPlay">回四樓看看</button>
 <a class="btn" id="catSend" hidden href="https://line.me/R/share?text=我看完了！最有印象的是……">傳送心得，解除詛咒</a>
