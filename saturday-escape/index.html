@@ -329,7 +329,7 @@ try{preloadSceneAssets();preloadAudio()}catch{}
 #afterCat .handset{position:absolute;bottom:2%;left:54%;width:23%;height:14%;transform:perspective(120px) rotateX(52deg) rotateZ(-12deg);border-radius:8px;background:linear-gradient(135deg,#8aa9a9,#2b454b 80%);border:4px solid #111b1e;box-shadow:0 1px 0 #899998,0 4px 0 #141717,0 7px 8px #000b,0 0 26px #9cdada77;transition:filter 1s}
 #afterCat.sad .handset{filter:brightness(.3)}
 @keyframes kitBreath{50%{transform:translateY(3px) scaleY(.986)}}
-#afterCat .words{white-space:pre-line;font:17px/1.8 serif;letter-spacing:1px;padding:4px 8px 12px;min-height:72px}
+#afterCat.sad .words{font-size:min(17px,4.45vw);letter-spacing:.025em;white-space:pre;-webkit-text-size-adjust:100%;text-size-adjust:100%}#afterCat .words{white-space:pre-line;font:17px/1.8 serif;letter-spacing:1px;padding:4px 8px 12px;min-height:72px}
 #afterCat button,#afterCat a{display:inline-block;margin:4px 6px 12px;text-decoration:none;font:14px/1.4 sans-serif}
 #afterCat .minor{background:none;border:none;color:#acc1b6;padding:10px}
 #afterCat [hidden]{display:none!important}
@@ -349,7 +349,7 @@ try{preloadSceneAssets();preloadAudio()}catch{}
 const d=$('afterCat'),play=$('catPlay'),skip=$('catSkip'),film=d.querySelector('.film'),direct=location.hash==='#line';let job,prior,started=false;
 function show(){prior=musicMode;d.showModal();if(!direct)run()}
 function frame(t,w,k){$('catTime').textContent=t;$('catWords').textContent=w;$('catTag').textContent=k;film.classList.remove('cut');void film.offsetWidth;film.classList.add('cut')}
-function end(){clearTimeout(job);d.classList.add('sad');frame('18:00','你成功逃離了辦公室。\n而我……卻困在等待你 LINE 訊息的輪迴裡，\n出不去了。','番外篇　／　未讀的輪迴');skip.hidden=true;$('catSend').hidden=$('catNote').hidden=play.hidden=false;play.className='minor';play.textContent='再等一次';$('catBack').before(play)}
+function end(){clearTimeout(job);d.classList.add('sad');frame('18:00','你成功逃離了辦公室。\n而我……\n卻困在等待你 LINE 訊息的輪迴裡，\n出不去了。','番外篇　／　未讀的輪迴');skip.hidden=true;$('catSend').hidden=$('catNote').hidden=play.hidden=false;play.className='minor';play.textContent='再等一次';$('catBack').before(play)}
 function run(){started=true;startAudio();setMusic('horror');clearTimeout(job);d.classList.remove('sad');play.hidden=$('catSend').hidden=$('catNote').hidden=true;skip.hidden=false;let n=0;
 function tick(){if(n===12){end();return}let k=Math.floor(n/4),i=n%4;frame(['18:00','20:00','23:59','00:00'][i],[['他說看完會傳 LINE 給我的。','可能還沒看完吧……','再等一下好了。','咦？'],['他說看完會傳 LINE 給我的。','耳機……應該有帶吧？','我就再看一眼。','又來了？'],['他說看完會傳 LINE 給我的。','……','拜託，別再回到六點了。','喵……']][k][i],'四樓　／　第 '+(k+1)+' 次輪迴');if(i===3)fx('bad');else fx('clock');n++;job=setTimeout(tick,i===3?550:[1850,1300,1000][k])}tick()}
 $('catEntry').onclick=show;play.onclick=run;skip.onclick=end;$('catBack').onclick=()=>d.close();d.onclose=()=>{clearTimeout(job);if(started)setMusic(prior);if(direct)history.replaceState(null,'',location.pathname+location.search)};
