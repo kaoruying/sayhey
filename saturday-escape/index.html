@@ -157,7 +157,7 @@ html,body{overflow-x:hidden;max-width:100%}.wrap{width:100%;padding-bottom:max(2
 </style></head><body><div id="vertigoBlack" hidden aria-hidden="true"></div><main class="wrap"><header class="header"><div><b>週末異常紀錄</b><div id="clock" class="clock">FRI 17:29</div></div><button id="sound" class="quiet audio-toggle" aria-pressed="true" aria-label="關閉音樂" title="關閉音樂"></button></header>
 <section class="intro" id="intro"><div class="frame desk-view"><div class="art desk"></div><span class="label">星期五</span><span class="time">17:29</span></div><h1>消失的<br>星期六</h1><p class="text">星期五，17:29。終於要下班了。</p><p class="text" id="introText">再一分鐘，終於可以放假了。</p><div class="timeline"><div class="day">一</div><div class="day">二</div><div class="day">三</div><div class="day">四</div><div class="day active">五</div><div class="day">六</div><div class="day">日</div></div><button class="btn wide" id="start">17:30　下班！</button><button class="quiet wide" id="restartIntro" hidden>重新開始</button><div class="small">短篇懸疑 · 建議戴耳機 · 音效可關閉</div></section>
 <section id="game" hidden><div class="card"><div class="frame" id="frame"><div id="art" class="art n0"></div><div id="extra"></div><span class="label" id="location"></span><span class="time" id="stamp"></span><div id="hitlayer" class="hitlayer"></div><div id="torch" class="torch" hidden></div></div><div class="body"><div id="progress" class="progress"></div><div class="story-title"><h2 id="title"></h2><button id="hint" class="hint-bulb" type="button" aria-label="提示" title="提示"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6m-5 3h4M8.5 15.5c0-2-3-3.2-3-7a6.5 6.5 0 0 1 13 0c0 3.8-3 5-3 7z"/></svg></button></div><p id="desc"></p><div id="controls"></div><div class="msg" id="msg" aria-live="polite"></div><div class="nav"><button class="quiet" id="ref">原始畫面</button></div></div></div><div class="status"><span id="round"></span><span id="count"></span><button id="inventory" class="inventory" type="button" hidden aria-label="查看返回卡"><span class="mini-card" aria-hidden="true"></span><span class="inventory-name">返回卡</span><span class="quantity">×1</span></button></div></section>
-<section class="ending-cinema" id="ending" hidden aria-label="遊戲片尾"><button id="endSound" class="quiet audio-toggle end-sound" type="button" aria-pressed="true" aria-label="關閉音樂"></button><div class="end-visual"><div class="end-ride" id="endRide"></div><div class="end-grade"></div></div><div class="end-bars"></div><div class="end-roll-window" id="endRollWindow"><div class="end-roll" id="endRoll"><h2>循環已解除。</h2><p>恭喜享受六日～～</p><p>今年就像在闖關一樣，<br>過了一關，又解鎖下一張地圖。</p><p>不知道明年又會開啟什麼新地圖，<br>但會越來越好的！</p><strong>明年繼續當飯友，<br>開發更多不同的新菜色吧！</strong></div></div><button type="button" id="endSkip" class="end-skip">略過片尾</button><div class="end-final" id="endFinal" hidden><div class="unlock">2027　新地圖已解鎖</div><h2>循環已解除。</h2><p>恭喜享受六日～～</p><p>今年就像闖關，一關又解鎖一張新地圖。<br>不知道明年會開啟什麼地圖，但會越來越好的！</p><p>明年繼續當飯友，<br>開發更多不同的新菜色吧！</p><button class="btn" id="catEntry">番外篇　未讀的輪迴</button><button class="quiet" id="again">再逃一次</button></div></section>
+<section class="ending-cinema" id="ending" hidden aria-label="遊戲片尾"><button id="endSound" class="quiet audio-toggle end-sound" type="button" aria-pressed="true" aria-label="關閉音樂"></button><div class="end-visual"><div class="end-ride" id="endRide"></div><div class="end-grade"></div></div><div class="end-bars"></div><div class="end-roll-window" id="endRollWindow"><div class="end-roll" id="endRoll"><h2>循環已解除。</h2><p>恭喜享受六日～～</p><p>今年就像在闖關一樣，<br>過了一關，又解鎖下一張地圖。</p><p>不知道明年又會開啟什麼新地圖，<br>但會越來越好的！</p><strong>明年繼續當飯友，<br>開發更多不同的新菜色吧！</strong></div></div><button type="button" id="endSkip" class="end-skip">略過片尾</button><div class="end-final" id="endFinal" hidden><div class="unlock">2027　新地圖已解鎖</div><h2>循環已解除。</h2><p>恭喜享受六日～～</p><p>今年就像闖關，一關又解鎖一張新地圖。<br>不知道明年會開啟什麼地圖，但會越來越好的！</p><p>明年繼續當飯友，<br>開發更多不同的新菜色吧！</p><button class="quiet" id="again">再逃一次</button></div></section>
 <footer class="footer">消失的星期六</footer></main>
 <div id="incoming" class="incoming" hidden role="dialog" aria-modal="true" aria-label="來電"></div>
 <div class="loop" id="loop" hidden><div><div class="tag" id="loopTag">星期五 · 下班</div><div class="timeline" id="days"></div><strong id="loopClock"></strong><p id="loopDesc"></p><button class="quiet" id="loopBtn">略過重播</button></div></div>
@@ -318,40 +318,4 @@ $('ref').onclick=()=>modal(trial===2?'原始走道':'原始座位',trial===2?'<d
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){sound=true;if(s.active&&!s.ended&&Number.isInteger(s.stage)&&s.stage>=0&&s.stage<=10){stage=s.stage;track=Math.min(3,s.track||0);wrong=s.wrong||0;loopCount=s.loopCount||1;catSeen=!!s.catSeen;trial=Math.max(0,Math.min(2,s.trial||0));returnCard=!!s.returnCard;gateOpen=!!s.gateOpen;active=true;$('start').textContent='繼續遊戲';$('introText').textContent='上一次探索尚未結束。';$('restartIntro').hidden=false}}}catch{}syncSound();
 
 try{preloadSceneAssets();preloadAudio()}catch{}
-</script><style>
-#afterCat{margin:auto;padding:0;border:1px solid #937f5766;background:#081311;color:#f2e6c6;width:min(94vw,430px);max-height:94dvh;border-radius:18px;text-align:center;overflow:auto;box-shadow:0 20px 90px #0009}
-#afterCat::backdrop{background:#020909ee}
-#afterCat .film{background:linear-gradient(#061212bf,#10232370 42%,#081311 99%),var(--desk) center/cover;position:relative;padding-top:24px}
-#afterCat small{font:12px monospace;letter-spacing:3px;color:#ddc593}
-#afterCat time{display:block;font:normal clamp(38px,8dvh,64px) monospace;letter-spacing:3px;color:#e5f7ea;text-shadow:0 0 20px #97dbb983}
-#afterCat .seat{position:relative;height:min(35dvh,310px);background:radial-gradient(ellipse 38% 6% at 50% 90%,#000b,transparent);isolation:isolate}
-#afterCat .kit{position:absolute;inset:1% 0 9%;background:var(--tabby) center bottom/contain no-repeat;filter:brightness(.88) saturate(.84) drop-shadow(3px 5px 5px #000a);animation:kitBreath 3s ease-in-out infinite;transform-origin:center bottom}
-#afterCat .handset{position:absolute;bottom:2%;left:54%;width:23%;height:14%;transform:perspective(120px) rotateX(52deg) rotateZ(-12deg);border-radius:8px;background:linear-gradient(135deg,#8aa9a9,#2b454b 80%);border:4px solid #111b1e;box-shadow:0 1px 0 #899998,0 4px 0 #141717,0 7px 8px #000b,0 0 26px #9cdada77;transition:filter 1s}
-#afterCat.sad .handset{filter:brightness(.3)}
-@keyframes kitBreath{50%{transform:translateY(3px) scaleY(.986)}}
-#afterCat.sad .words{font-size:min(17px,4.45vw);letter-spacing:.025em;white-space:pre;-webkit-text-size-adjust:100%;text-size-adjust:100%}#afterCat .words{white-space:pre-line;font:17px/1.8 serif;letter-spacing:1px;padding:4px 8px 12px;min-height:72px}
-#afterCat button,#afterCat a{display:inline-block;margin:4px 6px 12px;text-decoration:none;font:14px/1.4 sans-serif}
-#afterCat .minor{background:none;border:none;color:#acc1b6;padding:10px}
-#afterCat [hidden]{display:none!important}
-#afterCat .cut{animation:catCut .32s ease-out}
-@keyframes catCut{0%{transform:translateX(-4px);filter:contrast(2) brightness(1.6)}55%{transform:translateX(4px);filter:grayscale(1)}}
-@media(prefers-reduced-motion:reduce){#afterCat *{animation:none!important;transition:none!important}}
-</style>
-<dialog id="afterCat" aria-label="番外篇 未讀的輪迴">
-<div class="film"><small id="catTag">番外篇　／　未讀的輪迴</small>
-<time id="catTime">18:00</time>
-<div class="seat" role="img" aria-label="虎斑貓守在手機旁等訊息"><div class="kit"></div><div class="handset"></div></div></div>
-<div class="words" id="catWords" aria-live="polite">你離開以後，四樓還有一盞燈亮著。</div>
-<button class="btn" id="catPlay">回四樓看看</button>
-<a class="btn" id="catSend" hidden href="https://line.me/R/share?text=我看完了！最有印象的是……">傳送心得，解除詛咒</a>
-<div id="catNote" hidden style="font-size:12px;color:#adc4b8">開啟 LINE 後，選擇飯友、填好心得再送出。</div>
-<div><button class="minor" id="catSkip" hidden>跳到結局</button><button class="minor" id="catBack">返回</button></div></dialog><script>(()=>{
-const d=$('afterCat'),play=$('catPlay'),skip=$('catSkip'),film=d.querySelector('.film'),direct=location.hash==='#line';let job,prior,started=false;
-function show(){prior=musicMode;d.showModal();if(!direct)run()}
-function frame(t,w,k){$('catTime').textContent=t;$('catWords').textContent=w;$('catTag').textContent=k;film.classList.remove('cut');void film.offsetWidth;film.classList.add('cut')}
-function end(){clearTimeout(job);d.classList.add('sad');frame('18:00','你成功逃離了辦公室。\n而我……\n卻困在等待你 LINE 訊息的輪迴裡，\n出不去了。','番外篇　／　未讀的輪迴');skip.hidden=true;$('catSend').hidden=$('catNote').hidden=play.hidden=false;play.className='minor';play.textContent='再等一次';$('catBack').before(play)}
-function run(){started=true;startAudio();setMusic('horror');clearTimeout(job);d.classList.remove('sad');play.hidden=$('catSend').hidden=$('catNote').hidden=true;skip.hidden=false;let n=0;
-function tick(){if(n===12){end();return}let k=Math.floor(n/4),i=n%4;frame(['18:00','20:00','23:59','00:00'][i],[['他說看完會傳 LINE 給我的。','可能還沒看完吧……','再等一下好了。','咦？'],['他說看完會傳 LINE 給我的。','耳機……應該有帶吧？','我就再看一眼。','又來了？'],['他說看完會傳 LINE 給我的。','……','拜託，別再回到六點了。','喵……']][k][i],'四樓　／　第 '+(k+1)+' 次輪迴');if(i===3)fx('bad');else fx('clock');n++;job=setTimeout(tick,i===3?550:[1850,1300,1000][k])}tick()}
-$('catEntry').onclick=show;play.onclick=run;skip.onclick=end;$('catBack').onclick=()=>d.close();d.onclose=()=>{clearTimeout(job);if(started)setMusic(prior);if(direct)history.replaceState(null,'',location.pathname+location.search)};
-if(direct){$('catBack').textContent='回到本篇';show()}
-})();</script></body></html>
+</script></body></html>
